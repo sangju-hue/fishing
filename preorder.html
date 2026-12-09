@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <title>바다자리 · 2027 쭈갑 사전예약 오픈 일정</title>
+  <meta name="description" content="서해 낚시배 2027 시즌 쭈꾸미·갑오징어 사전예약 오픈일 모아보기 (매주 월·목 자동 업데이트)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="바다자리 · 2027 쭈갑 사전예약 오픈 일정">
+  <meta property="og:description" content="서해 낚시배 2027 시즌 사전예약 오픈일과 예약처 링크를 한눈에 확인하세요.">
+  <meta property="og:url" content="https://sangju-hue.github.io/fishing/preorder.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="icon/favicon-32.png?v=1">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon/apple-touch-icon.png?v=1">
+  <meta name="theme-color" content="#071118">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+    :root{
+      --bg:#071118;--surface:#0d1c26;--surface2:#122937;--line:#213d4c;
+      --text:#f3f7f8;--muted:#9fb2bc;--sea:#39c5d8;--accent:#ff8a3d;
+      --green:#1f9d6b;--green-bg:rgba(31,157,107,.16);--green-tx:#9cf5cb;
+      --warn-bg:rgba(255,138,61,.16);--warn-tx:#ffbe8a;
+      --urgent-bg:rgba(239,68,68,.18);--urgent-tx:#ffa4a4;
+      --done-bg:rgba(148,163,184,.14);--done-tx:#94a3b8;
+      --shadow:0 12px 32px rgba(0,0,0,.28);
+    }
+    html[data-theme="light"]{
+      --bg:#f2f6f8;--surface:#ffffff;--surface2:#f7fafc;--line:#d8e3e9;
+      --text:#0f222d;--muted:#526773;--sea:#0c8599;--accent:#d95d16;
+      --green:#157a52;--green-bg:rgba(21,122,82,.11);--green-tx:#0d6140;
+      --warn-bg:rgba(217,93,22,.12);--warn-tx:#b4470a;
+      --urgent-bg:rgba(220,38,38,.12);--urgent-tx:#b91c1c;
+      --done-bg:rgba(100,116,139,.12);--done-tx:#475569;
+      --shadow:0 8px 24px rgba(15,34,45,.07);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    .wrap{width:min(960px,100%);margin:0 auto;padding:18px clamp(14px,3vw,28px) 64px}
+
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+    .brand-mark{color:var(--sea);font-size:22px}
+    .season-pill{font-size:11px;font-weight:700;color:var(--sea);background:rgba(57,197,216,.14);border:1px solid rgba(57,197,216,.32);padding:2px 8px;border-radius:999px}
+    .top-actions{display:flex;align-items:center;gap:8px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:12.5px;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s}
+    .btn:hover{border-color:var(--sea)}
+    .btn-primary{background:var(--accent);border-color:var(--accent);color:#1f0d02}
+    .btn-primary:hover{filter:brightness(1.06)}
+    html[data-theme="light"] .btn-primary{color:#ffffff}
+
+    .hero{padding:22px 0 18px}
+    .eyebrow{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--sea)}
+    .hero h1{margin:0 0 8px;font-size:clamp(22px,4.5vw,32px);letter-spacing:-.03em;line-height:1.25}
+    .hero p{margin:0;color:var(--muted);font-size:13.5px}
+
+    .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 20px}
+    .kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:var(--shadow)}
+    .kpi-label{font-size:11px;color:var(--muted);font-weight:700;margin-bottom:4px}
+    .kpi-value{font-size:19px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .kpi-sub{font-size:11px;color:var(--sea);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+    .controls{display:grid;gap:10px;margin-bottom:18px}
+    .search-row{display:flex;gap:8px;align-items:center}
+    .search-input{flex:1;height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:14px;outline:none}
+    .search-input:focus{border-color:var(--sea);box-shadow:0 0 0 3px rgba(57,197,216,.14)}
+    .toggle-past{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:12.5px;color:var(--muted);cursor:pointer;padding:0 10px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+    .toggle-past input{accent-color:var(--sea);width:15px;height:15px;margin:0}
+
+    .chips{display:flex;flex-wrap:wrap;gap:6px}
+    .chip{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}
+    .chip.active{background:var(--sea);border-color:var(--sea);color:#04242a}
+    html[data-theme="light"] .chip.active{color:#ffffff}
+
+    .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:20px 0 10px}
+    .section-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.02em}
+    .section-head span{font-size:12px;color:var(--muted)}
+
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .card{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+    .card:hover{border-color:var(--sea)}
+    .card.is-past{opacity:.68}
+    .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .date-block{display:flex;flex-direction:column;gap:2px}
+    .open-date{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--text)}
+    .open-date .dow{font-size:13px;font-weight:700;color:var(--muted);margin-left:4px}
+    .open-time{font-size:12.5px;font-weight:700;color:var(--sea)}
+    .dday{flex:0 0 auto;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:-.01em}
+    .dday.urgent{background:var(--urgent-bg);color:var(--urgent-tx)}
+    .dday.soon{background:var(--warn-bg);color:var(--warn-tx)}
+    .dday.upcoming{background:var(--green-bg);color:var(--green-tx)}
+    .dday.done{background:var(--done-bg);color:var(--done-tx)}
+
+    .boat-title{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+    .port-tag{font-size:11px;font-weight:700;color:var(--sea);background:rgba(57,197,216,.12);padding:2px 7px;border-radius:6px}
+    .boat-name{font-size:17px;font-weight:800;letter-spacing:-.02em}
+    .operator-name{font-size:12px;color:var(--muted)}
+
+    .notice{margin:0;padding:9px 11px;border-radius:9px;background:var(--surface2);border:1px solid var(--line);font-size:12.5px;color:var(--text);line-height:1.5;word-break:keep-all}
+    .card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted)}
+    .stale-tag{color:var(--warn-tx);font-weight:700}
+
+    .card-actions{display:flex;gap:8px;margin-top:auto;padding-top:2px}
+    .card-actions .btn{flex:1;min-height:38px}
+    .card-actions .btn-copy{flex:0 0 auto;padding:0 12px}
+
+    .empty{padding:36px 20px;text-align:center;background:var(--surface);border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:14px}
+    .footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#0f2c38;color:#fff;border:1px solid var(--sea);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:opacity .2s,transform .2s;z-index:100}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    @media (max-width:720px){
+      .kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+      .kpi{padding:11px 10px}
+      .kpi-value{font-size:16px}
+      .cards{grid-template-columns:1fr}
+      .search-row{flex-direction:column;align-items:stretch}
+      .toggle-past{justify-content:center}
+      .top-actions .hide-sm{display:none}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">≈</span>
+        <span>바다자리</span>
+        <span class="season-pill">2027 사전예약</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn" id="sharePageBtn">🔗 링크 복사</button>
+        <button type="button" class="btn" id="themeBtn" aria-label="화면 테마 전환">☾</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">2027 JJUKKUMI &amp; CUTTLEFISH PRE-ORDER</p>
+      <h1>2027 쭈갑 사전예약 오픈 일정</h1>
+      <p id="heroSub">확정된 서해 낚시배 사전예약 오픈일만 모아 정리했습니다. 매주 월·목 자동 업데이트됩니다.</p>
+    </section>
+
+    <section class="kpis" aria-label="요약">
+      <div class="kpi">
+        <div class="kpi-label">확정 선박</div>
+        <div class="kpi-value" id="kpiConfirmed">-</div>
+        <div class="kpi-sub" id="kpiTracked">전체 감시 중</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">가장 빠른 오픈</div>
+        <div class="kpi-value" id="kpiNextDate">-</div>
+        <div class="kpi-sub" id="kpiNextBoat">-</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">최근 업데이트</div>
+        <div class="kpi-value" id="kpiUpdated" style="font-size:15px">-</div>
+        <div class="kpi-sub">한국시간(KST) 기준</div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="검색 및 필터">
+      <div class="search-row">
+        <input id="searchInput" class="search-input" type="search" placeholder="항구, 선사, 배 이름으로 검색 (예: 영흥도, 은하1호, 악바리호)">
+        <label class="toggle-past"><input id="showPastToggle" type="checkbox" checked> 오픈 완료 포함</label>
+      </div>
+      <div class="chips" id="portChips" role="group" aria-label="항구 필터"></div>
+    </section>
+
+    <section id="upcomingSection">
+      <div class="section-head">
+        <h2>다가오는 오픈 일정</h2>
+        <span id="upcomingCount">불러오는 중...</span>
+      </div>
+      <div class="cards" id="upcomingCards"></div>
+    </section>
+
+    <section id="pastSection" hidden>
+      <div class="section-head">
+        <h2>오픈 완료</h2>
+        <span id="pastCount"></span>
+      </div>
+      <div class="cards" id="pastCards"></div>
+    </section>
+
+    <footer class="footer">
+      <span>매주 월·목 오전 9시 자동 조사 반영 · 실제 오픈 시간과 예약 방식은 각 선사 공지를 최종 확인하세요.</span>
+      <a href="index.html" style="color:var(--sea);font-weight:700">바다자리 예약 현황 보기 ↗</a>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+    let allItems = [];
+    let selectedPort = '';
+    let toastTimer = null;
+
+    function kstTodayIso() {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    }
+
+    function diffDays(targetIso, todayIso) {
+      if (!targetIso) return null;
+      const t = Date.parse(targetIso + 'T00:00:00Z');
+      const n = Date.parse(todayIso + 'T00:00:00Z');
+      if (Number.isNaN(t) || Number.isNaN(n)) return null;
+      return Math.round((t - n) / 86400000);
+    }
+
+    function weekdayOf(iso) {
+      if (!iso) return '';
+      const d = new Date(iso + 'T00:00:00Z');
+      return Number.isNaN(d.getTime()) ? '' : DOW[d.getUTCDay()];
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+      } else {
+        fallbackCopy(text, okMsg);
+      }
+    }
+
+    function fallbackCopy(text, okMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(okMsg); } catch (e) { showToast('복사에 실패했습니다'); }
+      document.body.removeChild(ta);
+    }
+
+    function el(tag, cls, text) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text !== undefined && text !== null) node.textContent = text;
+      return node;
+    }
+
+    function buildCard(item, todayIso) {
+      const days = diffDays(item.open_iso, todayIso);
+      const isPast = days !== null && days < 0;
+      const card = el('article', 'card' + (isPast ? ' is-past' : ''));
+
+      const top = el('div', 'card-top');
+      const dateBlock = el('div', 'date-block');
+      const dateLine = el('div', 'open-date');
+      dateLine.textContent = item.open_date || '-';
+      const dow = weekdayOf(item.open_iso);
+      if (dow) {
+        const dowSpan = el('span', 'dow', '(' + dow + ')');
+        dateLine.appendChild(dowSpan);
+      }
+      dateBlock.appendChild(dateLine);
+      if (item.open_time) {
+        dateBlock.appendChild(el('div', 'open-time', '오픈 시간 · ' + item.open_time));
+      }
+
+      let dLabel = '일정 확정', dCls = 'upcoming';
+      if (days !== null) {
+        if (days < 0) { dLabel = '오픈 완료'; dCls = 'done'; }
+        else if (days === 0) { dLabel = '오늘 오픈!'; dCls = 'urgent'; }
+        else if (days <= 7) { dLabel = 'D-' + days; dCls = 'soon'; }
+        else { dLabel = 'D-' + days; dCls = 'upcoming'; }
+      }
+      top.appendChild(dateBlock);
+      top.appendChild(el('span', 'dday ' + dCls, dLabel));
+      card.appendChild(top);
+
+      const title = el('div', 'boat-title');
+      if (item.port) title.appendChild(el('span', 'port-tag', item.port));
+      title.appendChild(el('span', 'boat-name', item.boat));
+      if (item.operator && item.operator !== item.boat) {
+        title.appendChild(el('span', 'operator-name', item.operator));
+      }
+      card.appendChild(title);
+
+      if (item.notice) {
+        card.appendChild(el('p', 'notice', item.notice));
+      }
+
+      const meta = el('div', 'card-meta');
+      const ver = item.last_verified ? '확인 ' + item.last_verified.slice(5, 16) : '';
+      meta.appendChild(el('span', '', ver));
+      if (item.stale) {
+        meta.appendChild(el('span', 'stale-tag', '최근 접속 지연 · 직전 확인 유지'));
+      }
+      card.appendChild(meta);
+
+      const actions = el('div', 'card-actions');
+      if (item.link) {
+        const a = el('a', 'btn btn-primary', '예약처 바로가기 ↗');
+        a.href = item.link;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        actions.appendChild(a);
+      }
+      const copyBtn = el('button', 'btn btn-copy', '복사');
+      copyBtn.type = 'button';
+      copyBtn.addEventListener('click', () => {
+        const lines = [
+          `[2027 사전예약] ${item.port ? item.port + ' ' : ''}${item.boat}`,
+          `오픈: ${item.open_date}${dow ? '(' + dow + ')' : ''}${item.open_time ? ' ' + item.open_time : ''}`,
+          item.link || ''
+        ].filter(Boolean).join('\n');
+        copyText(lines, `${item.boat} 일정이 복사되었습니다`);
+      });
+      actions.appendChild(copyBtn);
+      card.appendChild(actions);
+
+      return card;
+    }
+
+    function renderPortChips() {
+      const wrap = document.getElementById('portChips');
+      wrap.textContent = '';
+      const counts = new Map();
+      for (const it of allItems) {
+        if (!it.port) continue;
+        counts.set(it.port, (counts.get(it.port) || 0) + 1);
+      }
+      const ports = Array.from(counts.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
+      const makeChip = (label, val) => {
+        const b = el('button', 'chip' + (selectedPort === val ? ' active' : ''), label);
+        b.type = 'button';
+        b.addEventListener('click', () => {
+          selectedPort = val;
+          renderPortChips();
+          renderList();
+        });
+        wrap.appendChild(b);
+      };
+      makeChip(`전체 (${allItems.length})`, '');
+      for (const [p, c] of ports) makeChip(`${p} (${c})`, p);
+    }
+
+    function renderList() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const showPast = document.getElementById('showPastToggle').checked;
+      const todayIso = kstTodayIso();
+
+      const filtered = allItems.filter(it => {
+        if (selectedPort && it.port !== selectedPort) return false;
+        if (q) {
+          const hay = `${it.port} ${it.operator} ${it.boat} ${it.open_date} ${it.notice}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const upcoming = [];
+      const past = [];
+      for (const it of filtered) {
+        const d = diffDays(it.open_iso, todayIso);
+        if (d !== null && d < 0) past.push(it);
+        else upcoming.push(it);
+      }
+
+      const upWrap = document.getElementById('upcomingCards');
+      upWrap.textContent = '';
+      document.getElementById('upcomingCount').textContent = `${upcoming.length}척`;
+      if (!upcoming.length) {
+        upWrap.appendChild(el('div', 'empty', allItems.length ? '조건에 맞는 예정 오픈 일정이 없습니다.' : '아직 확정된 2027 사전예약 일정이 없습니다.'));
+      } else {
+        for (const it of upcoming) upWrap.appendChild(buildCard(it, todayIso));
+      }
+
+      const pastSec = document.getElementById('pastSection');
+      const pastWrap = document.getElementById('pastCards');
+      pastWrap.textContent = '';
+      if (showPast && past.length) {
+        pastSec.hidden = false;
+        document.getElementById('pastCount').textContent = `${past.length}척`;
+        for (const it of past) pastWrap.appendChild(buildCard(it, todayIso));
+      } else {
+        pastSec.hidden = true;
+      }
+    }
+
+    function updateKpis(data) {
+      const todayIso = kstTodayIso();
+      document.getElementById('kpiConfirmed').textContent = `${allItems.length}척`;
+      document.getElementById('kpiTracked').textContent = `총 ${data.total_boats_tracked || 377}척 감시 중`;
+      document.getElementById('kpiUpdated').textContent = (data.updated_at || '-').slice(5, 16);
+
+      const next = allItems.find(it => {
+        const d = diffDays(it.open_iso, todayIso);
+        return d === null || d >= 0;
+      });
+      if (next) {
+        const d = diffDays(next.open_iso, todayIso);
+        const tag = d === 0 ? '오늘!' : (d !== null ? `D-${d}` : '');
+        document.getElementById('kpiNextDate').textContent = `${next.open_date}${tag ? ' (' + tag + ')' : ''}`;
+        document.getElementById('kpiNextBoat').textContent = `${next.port} ${next.boat}`.trim();
+      } else {
+        document.getElementById('kpiNextDate').textContent = '예정 없음';
+        document.getElementById('kpiNextBoat').textContent = '추가 공지 대기 중';
+      }
+    }
+
+    async function load() {
+      try {
+        const res = await fetch('data/preorder_2027.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        allItems = Array.isArray(data.items) ? data.items : [];
+        updateKpis(data);
+        renderPortChips();
+        renderList();
+      } catch (e) {
+        document.getElementById('upcomingCount').textContent = '불러오기 실패';
+        const upWrap = document.getElementById('upcomingCards');
+        upWrap.textContent = '';
+        upWrap.appendChild(el('div', 'empty', '일정 데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.'));
+      }
+    }
+
+    // Theme toggle
+    const savedTheme = localStorage.getItem('preorder_theme') || 'dark';
+    document.documentElement.dataset.theme = savedTheme;
+    const themeBtn = document.getElementById('themeBtn');
+    const syncThemeBtn = () => { themeBtn.textContent = document.documentElement.dataset.theme === 'light' ? '☼' : '☾'; };
+    syncThemeBtn();
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem('preorder_theme', next);
+      syncThemeBtn();
+    });
+
+    document.getElementById('sharePageBtn').addEventListener('click', () => {
+      copyText(window.location.href, '공유 페이지 링크가 복사되었습니다');
+    });
+    document.getElementById('searchInput').addEventListener('input', renderList);
+    document.getElementById('showPastToggle').addEventListener('change', renderList);
+
+    load();
+  </script>
+</body>
+</html>
