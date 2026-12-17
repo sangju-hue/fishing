@@ -1,6 +1,6 @@
 {
   "season_year": 2027,
-  "updated_at": "2026-12-14 09:07",
+  "updated_at": "2026-12-17 09:07",
   "total_boats_tracked": 377,
   "confirmed_count": 1,
   "items": [
@@ -14,7 +14,7 @@
       "open_time": "21시",
       "notice": "쭈갑시즌 오픈 2027년 1월 31일 21시 악바리호 미입금자 입금안내문자 미입금무답변시 잦은취소자 블랙등록후 예약을 받지 않겠습니다.",
       "link": "https://akbari.sunsang24.com/",
-      "last_verified": "2026-12-14 09:07",
+      "last_verified": "2026-12-17 09:07",
       "stale": false,
       "manual": false
     }
